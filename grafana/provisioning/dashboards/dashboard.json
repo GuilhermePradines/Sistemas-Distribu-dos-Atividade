@@ -1,0 +1,37 @@
+{
+  "title": "Distributed System Monitoring",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Uso de CPU (por serviço)",
+      "targets": [
+        { "expr": "rate(process_cpu_seconds_total[1m])", "legendFormat": "{{job}}" }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Latência (p95)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, job))",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Taxa de Erros",
+      "targets": [
+        { "expr": "rate(http_errors_total[1m])", "legendFormat": "{{job}}" }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Requests por segundo",
+      "targets": [
+        { "expr": "rate(http_request_duration_seconds_count[1m])", "legendFormat": "{{job}}" }
+      ]
+    }
+  ],
+  "schemaVersion": 36
+}
